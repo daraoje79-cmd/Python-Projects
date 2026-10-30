@@ -31,8 +31,17 @@
     
   ">Scissors</button>
 
+  <button onclick="
+    score.wins = 0;
+    score.loses = 0;
+    score.ties = 0;
+  ">Reset</button>
+
   <script>
     let computerMove = '';
+    const score = JSON.parse(localStorage.getItem('score'));
+
+    
 
     function playGame(playerMove) {
       let result = '';
@@ -79,8 +88,20 @@
 
       }
 
-      alert(`You chose ${playerMove}. Computer chose ${computerMove}. ${result}`);
-      
+      if (result === 'You win') {
+        score.wins += 1;
+      } else if (result === 'You lose') {
+        score.loses += 1;
+      } else if (result === 'You tie') {
+        score.ties += 1;
+      }
+
+      localStorage.setItem('score', JSON.stringify(score))
+
+      alert(`You chose ${playerMove}. Computer chose ${computerMove}. ${result}
+Wins: ${score.wins}, Loses: ${score.loses}, Ties: ${score.ties}
+      `);
+
     }
     
     function pickComputerMove() {
