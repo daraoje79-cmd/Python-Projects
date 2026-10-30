@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Click Button</title>
+  <style>
+    .js-button-click {
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <button class="js-button-click">Click Me</button>
+
+  <script>
+    let button = document.querySelector('.js-button-click')
+    button.addEventListener('click', (event) => {
+      if (button.textContent === "Click Me") {
+        button.textContent = 'Clicked'
+      } else {
+        button.textContent = 'Click Me'
+      }
+    });
+  </script>
+</body>
+</html>

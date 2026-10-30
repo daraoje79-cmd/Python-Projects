@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Game</title>
+</head>
+<body>
+  <h1>Rock, Paper, Scissors</h1>
+
+  <button onclick="
+
+    pickComputerMove()
+    
+    playGame('rock')
+
+  ">Rock</button>
+  
+  <button onclick="
+
+    pickComputerMove()
+    
+    playGame('paper')
+
+  ">Paper</button>
+
+  <button onclick="
+    pickComputerMove()
+
+    playGame('scissors')
+    
+  ">Scissors</button>
+
+  <script>
+    let computerMove = '';
+
+    function playGame(playerMove) {
+      let result = '';
+      let computer
+
+      if (playerMove === 'scissors') {
+
+          if (computerMove === 'rock') {
+            // Handle rock case
+            result = 'You lose';
+          } else if (computerMove === 'paper') {
+            // Handle paper case
+            result = 'You win';
+          } else if (computerMove === 'scissors') {
+            // Handle scissors case
+            result = 'You tie';
+          }
+
+      } else if (playerMove === 'paper') {
+
+          if (computerMove === 'rock') {
+            // Handle rock case
+            result = 'You win';
+          } else if (computerMove === 'paper') {
+            // Handle paper case
+            result = 'You tie';
+          } else if (computerMove === 'scissors') {
+            // Handle scissors case
+            result = 'You lose';
+          }
+          
+      } else if (playerMove === 'rock') {
+
+          if (computerMove === 'rock') {
+            // Handle rock case
+            result = 'You tie';
+          } else if (computerMove === 'paper') {
+            // Handle paper case
+            result = 'You lose';
+          } else if (computerMove === 'scissors') {
+            // Handle scissors case
+            result = 'You win';
+          }
+
+      }
+
+      alert(`You chose ${playerMove}. Computer chose ${computerMove}. ${result}`);
+      
+    }
+    
+    function pickComputerMove() {
+      let randomNumber = Math.random();
+      
+
+      if (randomNumber >= 0 && randomNumber < 0.33) {
+        computerMove = 'rock';
+      } else if (randomNumber >= 0.33 && randomNumber < 0.66) {
+        computerMove = 'paper';
+      } else if(randomNumber >= 0.66 && randomNumber < 1) {
+        computerMove = 'scissors';
+      }
+    }
+  </script>
+    
+</body>
+</html>
