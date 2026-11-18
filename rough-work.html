@@ -3,12 +3,82 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Document</title>
+  <title>Rough codes</title>
+  <style>
+    html{
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body{
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: #3a3a325f;
+    }
+
+    .follow-container{
+      border: 1px black solid;
+      border-radius: 20px;
+      display: flex; 
+      padding: 1rem 1rem;
+      background-color: whitesmoke;
+    }
+
+    .profile-img{
+      width: 8rem;
+      border: 1px solid black;
+      border-radius: 50%;
+    }
+
+    .container{
+      margin-left: 10px;
+    }
+
+    .profile-name{
+      font-size: 2rem;
+      font-family:'Times New Roman', Times, serif;
+
+    }
+
+    .follow-button{
+      border: 1.2px black solid;
+      border-radius: 50%;
+      padding: 10px 14px;
+      font-weight: 600;
+      font-size: large;
+      cursor: pointer;
+    }
+
+    .profile-followers, .profile-following, .profile-likes{
+      font-size: large;
+      margin: -2px -2px 0px 0px;
+    }
+
+  </style>
 </head>
 <body>
-  
-  <srcipt src="js files/rough-work.js">
+ <div class="follow-container">
+   <img class="profile-img" src="images/profile.png">
+  <div class="container">
+    <h3 class="profile-name">Ojewole Darasimi Johnson</h3>
+    <p class="profile-engagement"></p>
+    <button class="follow-button js-follow-button">Follow</button>
+  </div>
+ </div>
+  <script>
+    let followers = '';
+    let followings = '';
 
-  </srcipt>
+    document.querySelector('.profile-engagement')
+      .innerHTML = `
+        <span class="profile-followers">0</span> followers
+        <span class="profile-following">0</span> following
+        <span class="profile-likes">0</span> likes
+
+      `;
+  </script>
 </body>
 </html>
